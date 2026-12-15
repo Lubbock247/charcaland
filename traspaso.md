@@ -87,3 +87,9 @@ Pestañas **Monedas** (lo de antes) y **Misiones**: a la izquierda «Por revisar
 - **Lore, apartados ocultos:** botón «Apartado oculto» en el editor (solo admins), bloque `:::oculto … :::`. La API los quita a quien no es admin; si un jugador edita su página, los ocultos se conservan al final.
 - Probado en local: transferir (saldo, errores de saldo, cantidad y motivo), ocultos (admin sí, jugador y anónimo no, se conservan al editar), crear, renombrar y borrar pestañas, y que un jugador no puede. Sin probar: recibo de transferencia por Discord (en local no hay bot).
 - Para publicar: `npx wrangler d1 execute charcaland --remote --file=transferencias.sql` y `--file=lore.sql` desde `api/`, luego `npx wrangler deploy`, y push.
+
+## Wiki de Mods: razas de Rolflin's Rites & Paths (15/12/2026, sin subir)
+- Wiki nueva «Rolflin's Rites & Paths» con la sección Razas: 12 razas, 39 subrazas, sus números por rango y sus ritos. Datos sacados del jar 1.0.0-beta de la instancia de CurseForge `test-rpgclasses`, que en el lanzador se llama **Charcaland-Navidad**. Las clases del mod no están en la wiki.
+- Archivos: `api/mods-razas.sql` (14 páginas) e `img/mods/razas/` (51 retratos del propio mod).
+- Probado en local: las 14 páginas cargan, sin enlaces rotos ni desbordes. Los números no están comprobados jugando.
+- Para publicar: subir `img/mods/razas/` y `api/mods-razas.sql` con push, y `npx wrangler d1 execute charcaland --remote --file=mods-razas.sql` desde `api/` (una sola vez).
