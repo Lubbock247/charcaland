@@ -88,8 +88,14 @@ Pestañas **Monedas** (lo de antes) y **Misiones**: a la izquierda «Por revisar
 - Probado en local: transferir (saldo, errores de saldo, cantidad y motivo), ocultos (admin sí, jugador y anónimo no, se conservan al editar), crear, renombrar y borrar pestañas, y que un jugador no puede. Sin probar: recibo de transferencia por Discord (en local no hay bot).
 - Para publicar: `npx wrangler d1 execute charcaland --remote --file=transferencias.sql` y `--file=lore.sql` desde `api/`, luego `npx wrangler deploy`, y push.
 
-## Wiki de Mods: razas de Rolflin's Rites & Paths (15/12/2026, sin subir)
+## Wiki de Mods: razas de Rolflin's Rites & Paths (15/12/2026, publicado)
 - Wiki nueva «Rolflin's Rites & Paths» con la sección Razas: 12 razas, 39 subrazas, sus números por rango y sus ritos. Datos sacados del jar 1.0.0-beta de la instancia de CurseForge `test-rpgclasses`, que en el lanzador se llama **Charcaland-Navidad**. Las clases del mod no están en la wiki.
 - Archivos: `api/mods-razas.sql` (14 páginas) e `img/mods/razas/` (51 retratos del propio mod).
 - Probado en local: las 14 páginas cargan, sin enlaces rotos ni desbordes. Los números no están comprobados jugando.
-- Para publicar: subir `img/mods/razas/` y `api/mods-razas.sql` con push, y `npx wrangler d1 execute charcaland --remote --file=mods-razas.sql` desde `api/` (una sola vez).
+- Publicado el 15/12/2026 (commit `38fe136` y base de datos real). No volver a aplicar `mods-razas.sql`.
+
+## Wiki de Mods: clases de Rolflin's Rites & Paths (19/12/2026, publicado)
+- Sección Clases: página general (puntos, ramas, reinicio, muros) y 11 páginas de clase con equipo inicial, muros, habilidades por Nivel Total, 5 ramas con sus perks, 33 subclases y equipo de clase. Textos del `es_es.json` del jar 1.0.0-beta; el jar está en la instancia `test-rpgclasses (1)`.
+- Archivos: `api/mods-clases.sql` (12 páginas y añade el enlace «Clases» a la página del mod) e `img/mods/clases/` (40 retratos; el Ingeniero y sus subclases no traen retrato).
+- Probado en local: las 12 páginas cargan, sin enlaces rotos ni desbordes. Las imágenes solo se ven tras el push. Los textos no están comprobados jugando.
+- Para publicar: push y, desde `api/`, `npx wrangler d1 execute charcaland --remote --file=mods-clases.sql` una sola vez.
