@@ -202,7 +202,7 @@ function iniciarWiki(seccion) {
   const enlacesIndice = (p, ind) => ind.map(i =>
     `<a href="#${p.slug}" data-ancla="${i.id}" class="ancla n${i.nivel}">${esc(i.texto)}</a>`).join("");
   function articulo(p, migas, sinMenu) {
-    const botones = puede(p.categoria, p)
+    const botones = !String(p.id).startsWith("fija-") && puede(p.categoria, p)
       ? `<div class="acciones"><a class="btn g" href="#editar-${p.slug}">${icono("pencil")} Editar</a> <a class="btn g peligro" href="#" id="borrar">${icono("trash")}</a></div>` : "";
     const { html, indice } = formato(p.contenido, resolver);
     indiceActual = indice;
@@ -235,7 +235,8 @@ function iniciarWiki(seccion) {
     // Una sección sin texto propio abre directamente su primera página
     if (meta === sec && !meta.largo && hijos(sec.id).length) return location.replace("#" + hijos(sec.id)[0].slug);
     let p;
-    try { p = await api(`/api/wiki/mods/${slug}`); } catch (e) { return pintar(cabeceraMods(wiki, sec), null, `<div class="vacio">${esc(e.message)}</div>`); }
+    if (meta.fija) p = { ...meta, contenido: meta.fija.contenido, autor: null, fija: undefined };
+    else try { p = await api(`/api/wiki/mods/${slug}`); } catch (e) { return pintar(cabeceraMods(wiki, sec), null, `<div class="vacio">${esc(e.message)}</div>`); }
     const migas = c.map((x, i) => i === c.length - 1 ? esc(x.titulo) : `<a href="#${x.slug}">${esc(x.titulo)}</a>`).join(" › ");
     if (!sec) {
       // Inicio de la wiki: sin menú lateral y con accesos a cada sección
@@ -468,6 +469,15 @@ function iniciarWiki(seccion) {
   async function cargar() {
     try {
       paginas = await api("/api/wiki/" + seccion);
+      // Páginas fijas de js/wiki-fija.js (no están en la base de datos): se añaden si su slug no existe ya
+      let n = 0;
+      for (const f of ((window.WIKI_FIJA || {})[seccion] || [])) {
+        if (porSlug(f.slug)) continue;
+        const padre = porSlug(f.padre);
+        if (!padre) continue;
+        paginas.push({ id: "fija-" + (++n), seccion, categoria: "", slug: f.slug, titulo: f.titulo, padre_id: padre.id,
+          orden: f.orden, icono: null, largo: f.contenido.length, fija: f });
+      }
       if (esLore) CATEGORIAS_LORE = (await api("/api/lore/categorias")).map(c => [c.id, c.nombre, !!c.propias]);
     }
     catch { raiz.innerHTML = `<div class="vacio">No se pudo cargar. Inténtalo más tarde.</div>`; return false; }

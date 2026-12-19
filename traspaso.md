@@ -94,8 +94,9 @@ Pestañas **Monedas** (lo de antes) y **Misiones**: a la izquierda «Por revisar
 - Probado en local: las 14 páginas cargan, sin enlaces rotos ni desbordes. Los números no están comprobados jugando.
 - Publicado el 15/12/2026 (commit `38fe136` y base de datos real). No volver a aplicar `mods-razas.sql`.
 
-## Wiki de Mods: clases de Rolflin's Rites & Paths (19/12/2026, publicado)
-- Sección Clases: página general (puntos, ramas, reinicio, muros) y 11 páginas de clase con equipo inicial, muros, habilidades por Nivel Total, 5 ramas con sus perks, 33 subclases y equipo de clase. Textos del `es_es.json` del jar 1.0.0-beta; el jar está en la instancia `test-rpgclasses (1)`.
-- Archivos: `api/mods-clases.sql` (12 páginas y añade el enlace «Clases» a la página del mod) e `img/mods/clases/` (40 retratos; el Ingeniero y sus subclases no traen retrato).
-- Probado en local: las 12 páginas cargan, sin enlaces rotos ni desbordes. Las imágenes solo se ven tras el push. Los textos no están comprobados jugando.
-- Para publicar: push y, desde `api/`, `npx wrangler d1 execute charcaland --remote --file=mods-clases.sql` una sola vez.
+## Wiki de Mods: clases de Rolflin's Rites & Paths (19/12/2026, publicado en git)
+- Sección Clases: página general y 11 páginas de clase (equipo inicial, muros, habilidades, ramas y perks, 33 subclases, equipo de clase). Textos del `es_es.json` del jar 1.0.0-beta (instancia `test-rpgclasses (1)`).
+- **Van fijas en la web, no en la base de datos:** `js/wiki-fija.js`. `js/wiki.js` las añade al cargar la wiki si no hay ya una página con ese slug, y no muestra Editar ni Borrar en ellas. Para cambiarlas, se edita ese archivo. Motivo: no se encontró la cuenta de Cloudflare que tiene la base de datos (no es la de lubbock.247.02 ni la de fajardoord).
+- `api/mods-clases.sql` es la misma información para la base de datos, sin aplicar. Si algún día se aplica, las páginas de la base de datos ganan a las fijas.
+- Retratos en `img/mods/clases/` (40; el Ingeniero no trae).
+- Probado en local contra la API real: las 12 páginas cargan, sin enlaces rotos. Los textos no están comprobados jugando.
